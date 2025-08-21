@@ -281,8 +281,6 @@ async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 if __name__ == "__main__":
-    TOKEN = "8302741377:AAH2Ny6eUuoH9edsSIiHVdxFl2RCatK0s7Q"
-
     app = Application.builder().token(TOKEN).build()
     app.add_handler(MessageHandler(filters.VOICE | filters.AUDIO, handle_voice))
     app.add_handler(MessageHandler(filters.VIDEO, handle_video))
