@@ -349,20 +349,13 @@ class VideoRecognize():
     self.progress_bar_event = ProgressBar(update, context)
 
 
-
-    
   async def video_make(self):
-    logging.debug('444444444444444')
     video_file = None
     if self.update.message.video:
-      logging.debug('2222222222222222222222')
       video_file = await self.update.message.video.get_file()
-      
     else:
       video_file = await self.update.message.video_note.get_file()
-    logging.debug('1111111111111111111111111')
     await video_file.download_to_drive(self.temp_video_path)
-    logging.debug('33333333333333333333333333333')
 
     try:
       words_timing = []
@@ -373,12 +366,9 @@ class VideoRecognize():
           .output(self.audio_recognize.file_path, acodec='libmp3lame', ab='192k')
           .run(overwrite_output=True, quiet=True)
       )
-      logging.debug('333333333333333')
       await self.audio_recognize.recognize()
       words_timing = self.audio_recognize.get_word_timings()
-      logging.debug('44444444444444')
       output_buffer = await self.draw_text(words_timing)
-      logging.debug('6666666666666')
 
       # await self.update.message.reply_video(video=output_buffer)
       await self.context.bot.send_video(chat_id=self.update.effective_chat.id, video=output_buffer)
@@ -472,8 +462,6 @@ class VideoRecognize():
     end3 = time.perf_counter()
     await self.progress_bar_event.stop_progress()
     return output_buffer
-    # await self.update.message.reply_video(video=output_buffer)
-    # print(f"Суммирование: {end3 - start3:.6f} секунд")
 
 
 class Handlers():
@@ -513,7 +501,6 @@ if __name__ == "__main__":
     app = Application.builder().token(TOKEN).defaults(df).read_timeout(1000).write_timeout(1000).build()
 
     handlers = Handlers()
-    
     app.add_handler(MessageHandler(filters.VOICE | filters.AUDIO, handlers.handle_voice))
     app.add_handler(MessageHandler(filters.VIDEO | filters.VIDEO_NOTE, handlers.handle_video))
     app.add_handler(MessageHandler(filters.Entity('url'), handlers.handle_url))
